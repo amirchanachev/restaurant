@@ -1,29 +1,464 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Название организации</title>
+  <title>Thursday — cafe in Portland (demo site)</title>
+  <meta name="description" content="Demo website of Thursday, a fictional cafe made for a portfolio. Breakfast, mains and coffee, every day.">
   <style>
+    :root {
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
       line-height: 1.5;
+      color: var(--green);
+      background: var(--cream);
     }
 
     main {
-      max-width: 40rem;
+      max-width: 72rem;
       margin: 0 auto;
       padding: 2rem 1rem;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0 0 1.5rem;
+    }
+
+    /* Предупреждение: сайт вымышленный */
+    .demo {
+      margin: 0;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 85vh;
+      min-height: 85svh;
+      color: #fff;
+      background: var(--green);
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Затемнение снизу, чтобы текст читался на светлых тарелках */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.15) 100%);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin: 0.75rem 0 1rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+
+    .where {
+      margin: 0 0 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      color: var(--green);
+      background: #fff;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--cream);
+    }
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    /* Четыре фирменных блюда */
+    .dishes {
+      display: grid;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dish {
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .dish img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .dish-text {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .dish h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+    }
+
+    .dish p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Полное меню */
+    .menu-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 -1rem 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .menu-nav a:hover,
+    .menu-nav a:focus-visible {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .menu-group {
+      scroll-margin-top: 5rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-group h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 600;
+    }
+
+    .price {
+      white-space: nowrap;
+    }
+
+    .about {
+      display: block;
+      color: var(--muted);
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    /* Как нас найти */
+    .visit {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .visit img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .visit dl {
+      margin: 0;
+    }
+
+    .visit dt {
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    .visit dd {
+      margin: 0;
+    }
+
+    footer {
+      padding: 2rem 1rem;
+      font-size: 1rem;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    footer p {
+      max-width: 72rem;
+      margin: 0 auto 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .dishes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 3rem;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .dishes {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .visit {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
     }
   </style>
 </head>
 <body>
+  <p class="demo">Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.</p>
+
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/hero-phone.jpg">
+      <img src="images/hero.jpg" alt="Plates of food on a wooden table, seen from above">
+    </picture>
+    <div class="hero-text">
+      <h1>Thursday</h1>
+      <p class="tagline">Breakfast, mains and coffee, every day</p>
+      <p class="where">221 Linden Street, Portland, OR<br>Every day, 9 AM – 9 PM</p>
+      <div class="buttons">
+        <a class="button" href="#menu">Menu</a>
+        <a class="button" href="tel:+17085550187">Call</a>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>Название организации</h1>
-    <p>Чем занимается организация — одной фразой.</p>
-    <p>Адрес организации</p>
-    <p>Телефон организации</p>
+    <section id="signature" aria-labelledby="signature-title">
+      <h2 id="signature-title">Four signature dishes</h2>
+      <ul class="dishes">
+        <li class="dish">
+          <img src="images/omelette.jpg" alt="Omelette with salad and toast on a plate" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Cheese &amp; Herb Omelette</span> <span class="price">$15</span></h3>
+            <p>Three eggs, feta, dill, toast</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="images/soup.jpg" alt="Bowl of pumpkin soup with feta and pumpkin seeds" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Pumpkin Soup</span> <span class="price">$10</span></h3>
+            <p>Pumpkin, cream, seeds, croutons</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="images/pasta.jpg" alt="Tagliatelle with mushrooms and herbs" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Mushroom Pasta</span> <span class="price">$22</span></h3>
+            <p>Tagliatelle, mushrooms, cream, parmesan</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="images/pie.jpg" alt="Slice of apple pie next to an apple" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Apple Pie</span> <span class="price">$10</span></h3>
+            <p>Apples, cinnamon, vanilla ice cream</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <nav class="menu-nav" aria-label="Menu sections">
+        <a href="#breakfast">Breakfast</a>
+        <a href="#starters">Starters</a>
+        <a href="#mains">Mains</a>
+        <a href="#desserts">Desserts</a>
+        <a href="#drinks">Drinks</a>
+      </nav>
+      <p class="note">★ — signature dish</p>
+
+      <div class="menu-columns">
+        <div class="menu-group" id="breakfast">
+          <h3>Breakfast</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Cheese &amp; Herb Omelette</span><span class="price">$15</span></span><span class="about">three eggs, feta, dill, toast</span></li>
+            <li><span class="item"><span>Oatmeal with Berries</span><span class="price">$10</span></span><span class="about">oats, milk, berries, honey</span></li>
+            <li><span class="item"><span>Avocado Toast</span><span class="price">$15</span></span><span class="about">sourdough, avocado, poached egg</span></li>
+            <li><span class="item"><span>Pancakes</span><span class="price">$14</span></span><span class="about">maple syrup, butter, berries</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="starters">
+          <h3>Starters</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Pumpkin Soup</span><span class="price">$10</span></span><span class="about">pumpkin, cream, seeds, croutons</span></li>
+            <li><span class="item"><span>Tomato Bruschetta</span><span class="price">$11</span></span><span class="about">toasted bread, tomatoes, basil</span></li>
+            <li><span class="item"><span>Hummus &amp; Flatbread</span><span class="price">$11</span></span><span class="about">chickpeas, tahini, olive oil</span></li>
+            <li><span class="item"><span>Roasted Potatoes</span><span class="price">$8</span></span><span class="about">potatoes, rosemary, garlic sauce</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="mains">
+          <h3>Mains</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Mushroom Pasta</span><span class="price">$22</span></span><span class="about">tagliatelle, mushrooms, cream, parmesan</span></li>
+            <li><span class="item"><span>Roast Chicken</span><span class="price">$25</span></span><span class="about">half chicken, potatoes, lemon</span></li>
+            <li><span class="item"><span>Grilled Salmon</span><span class="price">$29</span></span><span class="about">salmon, green beans, dill sauce</span></li>
+            <li><span class="item"><span>Thursday Burger</span><span class="price">$19</span></span><span class="about">beef, cheddar, pickles, fries</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="desserts">
+          <h3>Desserts</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Apple Pie</span><span class="price">$10</span></span><span class="about">apples, cinnamon, vanilla ice cream</span></li>
+            <li><span class="item"><span>Cheesecake</span><span class="price">$10</span></span><span class="about">cream cheese, berry sauce</span></li>
+            <li><span class="item"><span>Chocolate Brownie</span><span class="price">$6</span></span><span class="about">dark chocolate, walnuts</span></li>
+            <li><span class="item"><span>Cinnamon Roll</span><span class="price">$6</span></span><span class="about">cinnamon, cream cheese icing</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="drinks">
+          <h3>Drinks</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>Espresso</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Filter Coffee</span><span class="price">$4.50</span></span></li>
+            <li><span class="item"><span>Cappuccino</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Hot Chocolate</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Black or Green Tea</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Homemade Lemonade</span><span class="price">$6</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="visit" aria-labelledby="visit-title">
+      <img src="images/room.jpg" alt="Cafe room with a long wooden table by a large window" width="1200" height="900" loading="lazy">
+      <div>
+        <h2 id="visit-title">Visit us</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd>221 Linden Street, Portland, OR 97205, USA</dd>
+          <dt>Hours</dt>
+          <dd>Every day, 9 AM – 9 PM</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+17085550187">+1 (708) 555-0187</a></dd>
+          <dt>Email</dt>
+          <dd>thursdaycafe@gmail.com</dd>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <p><strong>This is a demo website made for a portfolio.</strong> Thursday is a fictional cafe. The address and phone number are made up and do not belong to a real business. Any match with a real place is accidental.</p>
+    <p>Photos from Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
+  </footer>
 </body>
 </html>
