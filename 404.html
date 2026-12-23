@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Thursday (demo site)</title>
+  <meta name="theme-color" content="#1F3329">
+  <!-- GitHub показывает эту страницу на любом адресе, поэтому пути от корня сайта -->
+  <link rel="icon" href="/thursdaycafe/images/icon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--green);
+      background: var(--cream);
+    }
+
+    /* Предупреждение: сайт вымышленный — как на главной */
+    .demo {
+      margin: 0;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+
+    .cup {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 2rem;
+      color: var(--muted);
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--muted);
+    }
+
+    /* Отклик при нажатии: на телефоне наведения мышью нет */
+    .button:active {
+      color: var(--green);
+      background: #DDD3C2;
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.</p>
+
+  <main>
+    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#1F3329"/>
+      <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
+      <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
+      <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
+    </svg>
+    <h1>Page not found</h1>
+    <p>There is no page at this address. The menu and our hours are on the main page.</p>
+    <a class="button" href="/thursdaycafe/">Back to Thursday</a>
+  </main>
+</body>
+</html>
