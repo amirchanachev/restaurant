@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thursday — cafe in Portland (demo site)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="description" content="Demo website of Thursday, a fictional cafe made for a portfolio. Breakfast, mains and coffee, every day.">
   <style>
     :root {
@@ -44,6 +46,12 @@
 
     a {
       color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Обычные ссылки в тексте: при нажатии становятся терракотовыми */
+    a:active {
+      color: #A8442A;
     }
 
     h2 {
@@ -104,6 +112,8 @@
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.02em;
+      /* У крупной буквы T есть пустое поле слева: сдвигаем, чтобы край совпал с текстом ниже */
+      margin-left: -0.05em;
     }
 
     .tagline {
@@ -140,6 +150,12 @@
     .button:hover,
     .button:focus-visible {
       background: var(--cream);
+    }
+
+    /* Отклик при нажатии: на телефоне наведения мышью нет */
+    .button:active {
+      color: #fff;
+      background: var(--green);
     }
 
     section {
@@ -216,6 +232,11 @@
       background: var(--green);
     }
 
+    .menu-nav a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
     .menu-group {
       scroll-margin-top: 5rem;
       margin-bottom: 2rem;
@@ -233,8 +254,7 @@
     }
 
     .menu-list li {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--line);
+      padding: 0.625rem 0;
     }
 
     .item {
