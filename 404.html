@@ -104,6 +104,25 @@
       color: var(--green);
       background: #DDD3C2;
     }
+
+    /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
+    a:focus-visible {
+      outline: 3px solid #A8442A;
+      outline-offset: 3px;
+    }
+
+    .legal {
+      margin: 2rem 0 0;
+      font-size: 1rem;
+    }
+
+    .legal a {
+      color: var(--green);
+    }
+
+    .legal a:active {
+      color: #A8442A;
+    }
   </style>
 </head>
 <body>
@@ -120,6 +139,7 @@
     <h1>Page not found</h1>
     <p>There is no page at this address. The menu and our hours are on the main page.</p>
     <a class="button" href="/thursdaycafe/">Back to Thursday</a>
+    <p class="legal"><a href="/thursdaycafe/legal.html">Privacy &amp; Terms</a></p>
   </main>
 </body>
 </html>

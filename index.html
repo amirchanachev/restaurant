@@ -51,6 +51,19 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
+    a:focus-visible {
+      outline: 3px solid #A8442A;
+      outline-offset: 3px;
+    }
+
+    /* На тёмном фоне рамка светлая, чтобы её было видно */
+    .hero a:focus-visible,
+    footer a:focus-visible,
+    .demo a:focus-visible {
+      outline-color: var(--cream);
+    }
+
     /* Обычные ссылки в тексте: при нажатии становятся терракотовыми */
     a:active {
       color: #A8442A;
@@ -481,6 +494,7 @@
   <footer>
     <p><strong>This is a demo website made for a portfolio.</strong> Thursday is a fictional cafe. The address and phone number are made up and do not belong to a real business. Any match with a real place is accidental.</p>
     <p>Photos from Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
+    <p><a href="legal.html">Privacy &amp; Terms</a></p>
   </footer>
 </body>
 </html>
