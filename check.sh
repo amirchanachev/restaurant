@@ -102,6 +102,16 @@ if [ -f index.html ]; then
   esac
 fi
 
+# 9. Задание 6: три предиката из zadanie-6.md (смотрит zadanie-6.mjs)
+if [ -f index.html ]; then
+  node zadanie-6.mjs index.html
+  case $? in
+    0) ok "задание 6: все три предиката ДА" ;;
+    1) oshibka "задание 6: есть предикат НЕТ - список выше" ;;
+    *) oshibka "задание 6: не удалось проверить - причина выше" ;;
+  esac
+fi
+
 echo
 if [ "$oshibki" -eq 0 ]; then
   echo "ЗЕЛЁНОЕ"

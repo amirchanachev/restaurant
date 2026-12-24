@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thursday — кафе в Портленде (демо-сайт)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <meta name="description" content="Демо-сайт Thursday — вымышленного кафе, сделанного для портфолио. Завтраки, горячее и кофе каждый день.">
+  <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thursday (демо-сайт)">
+  <meta property="og:title" content="Thursday — кафе в Портленде (демо-сайт)">
+  <meta property="og:description" content="Демо-сайт вымышленного кафе, сделанный для портфолио. Завтраки, горячее и кофе каждый день.">
+  <meta property="og:url" content="https://amirchanachev.github.io/thursdaycafe/ru/">
+  <meta property="og:image" content="https://amirchanachev.github.io/thursdaycafe/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thursday, демо-сайт кафе: еда на деревянном столе">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/">
+  <style>
+    :root {
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--green);
+      background: var(--cream);
+    }
+
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
+    a:focus-visible {
+      outline: 3px solid #A8442A;
+      outline-offset: 3px;
+    }
+
+    /* На тёмном фоне рамка светлая, чтобы её было видно */
+    .hero a:focus-visible,
+    footer a:focus-visible,
+    .demo a:focus-visible {
+      outline-color: var(--cream);
+    }
+
+    /* Обычные ссылки в тексте: при нажатии становятся терракотовыми */
+    a:active {
+      color: #A8442A;
+    }
+
+    h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 0 0 1.5rem;
+    }
+
+    /* Предупреждение: сайт вымышленный */
+    .demo {
+      margin: 0;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    /* Первый экран */
+    /* Переключатель языков: матовое стекло, сквозь него видно сайт.
+       Прилипает к правому верхнему углу и не занимает места на странице */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem calc(-50px - 0.75rem) auto;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(246, 241, 231, 0.55);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--green);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .lang a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 85vh;
+      min-height: 85svh;
+      color: #fff;
+      background: var(--green);
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Затемнение снизу, чтобы текст читался на светлых тарелках */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* Плавное затемнение: 10 ступеней по кривой ease-in-out, без полос */
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.850) 0%,
+        rgba(0, 0, 0, 0.846) 11%,
+        rgba(0, 0, 0, 0.819) 22%,
+        rgba(0, 0, 0, 0.746) 33%,
+        rgba(0, 0, 0, 0.604) 44%,
+        rgba(0, 0, 0, 0.396) 56%,
+        rgba(0, 0, 0, 0.254) 67%,
+        rgba(0, 0, 0, 0.181) 78%,
+        rgba(0, 0, 0, 0.154) 89%,
+        rgba(0, 0, 0, 0.150) 100%
+      );
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      /* У крупной буквы T есть пустое поле слева: сдвигаем, чтобы край совпал с текстом ниже */
+      margin-left: -0.2em;
+    }
+
+    .tagline {
+      margin: 0.75rem 0 1rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+
+    .where {
+      margin: 0 0 1.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--green);
+      background: #fff;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--cream);
+    }
+
+    /* Отклик при нажатии: на телефоне наведения мышью нет */
+    .button:active {
+      color: #fff;
+      background: var(--green);
+    }
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    /* Четыре фирменных блюда */
+    .dishes {
+      display: grid;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dish {
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .dish img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .dish-text {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .dish h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+    }
+
+    .dish p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Полное меню */
+    .menu-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 -1rem 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 899px) {
+      .menu-nav {
+        top: calc(50px + 1.5rem);
+      }
+    }
+
+    .menu-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 1rem;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu-nav a:hover,
+    .menu-nav a:focus-visible {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .menu-nav a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
+    .menu-group {
+      scroll-margin-top: 5rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-group h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 0.625rem 0;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 600;
+    }
+
+    .price {
+      white-space: nowrap;
+    }
+
+    .about {
+      display: block;
+      color: var(--muted);
+    }
+
+    .note {
+      color: var(--muted);
+    }
+
+    /* Как нас найти */
+    .visit {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .visit img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .visit dl {
+      margin: 0;
+    }
+
+    .visit dt {
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    .visit dd {
+      margin: 0;
+    }
+
+    footer {
+      padding: 2rem 1rem;
+      font-size: 1rem;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    footer p {
+      max-width: 72rem;
+      margin: 0 auto 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .dishes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 3rem;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .dishes {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .visit {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Демо-сайт для портфолио. Thursday — вымышленное кафе: адрес и номер телефона придуманы.</p>
+
+  <nav class="lang" aria-label="Язык">
+    <a href="../" hreflang="en" lang="en">EN</a>
+    <a href="./" hreflang="ru" lang="ru" aria-current="page">RU</a>
+    <a href="../fr/" hreflang="fr" lang="fr">FR</a>
+    <a href="../es/" hreflang="es" lang="es">ES</a>
+  </nav>
+
+  <header class="hero">
+    <picture>
+      <source media="(max-width: 640px)" srcset="../images/hero-phone.jpg">
+      <img src="../images/hero.jpg" alt="Тарелки с едой на деревянном столе, вид сверху">
+    </picture>
+    <div class="hero-text">
+      <h1>Thursday</h1>
+      <p class="tagline">Завтраки, горячее и кофе каждый день</p>
+      <p class="where">221 Linden Street, Portland, OR<br>Каждый день, 9:00–21:00</p>
+      <div class="buttons">
+        <a class="button" href="#menu">Меню</a>
+        <a class="button" href="tel:+17085550187">Позвонить</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="signature" aria-labelledby="signature-title">
+      <h2 id="signature-title">Четыре фирменных блюда</h2>
+      <ul class="dishes">
+        <li class="dish">
+          <img src="../images/omelette.jpg" alt="Омлет с салатом и тостом на тарелке" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Омлет с сыром и зеленью</span> <span class="price">$15</span></h3>
+            <p>Три яйца, фета, укроп, тост</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="../images/soup.jpg" alt="Тарелка тыквенного супа с фетой и тыквенными семечками" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Тыквенный суп</span> <span class="price">$10</span></h3>
+            <p>Тыква, сливки, семечки, гренки</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="../images/pasta.jpg" alt="Тальятелле с грибами и зеленью" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Паста с грибами</span> <span class="price">$22</span></h3>
+            <p>Тальятелле, грибы, сливки, пармезан</p>
+          </div>
+        </li>
+        <li class="dish">
+          <img src="../images/pie.jpg" alt="Кусок яблочного пирога рядом с яблоком" width="800" height="600" loading="lazy">
+          <div class="dish-text">
+            <h3><span>Яблочный пирог</span> <span class="price">$10</span></h3>
+            <p>Яблоки, корица, ванильное мороженое</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Меню</h2>
+      <nav class="menu-nav" aria-label="Разделы меню">
+        <a href="#breakfast">Завтраки</a>
+        <a href="#starters">Закуски</a>
+        <a href="#mains">Горячее</a>
+        <a href="#desserts">Десерты</a>
+        <a href="#drinks">Напитки</a>
+      </nav>
+      <p class="note">★ — фирменное блюдо</p>
+
+      <div class="menu-columns">
+        <div class="menu-group" id="breakfast">
+          <h3>Завтраки</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Омлет с сыром и зеленью</span><span class="price">$15</span></span><span class="about">три яйца, фета, укроп, тост</span></li>
+            <li><span class="item"><span>Овсянка с ягодами</span><span class="price">$10</span></span><span class="about">овсяные хлопья, молоко, ягоды, мёд</span></li>
+            <li><span class="item"><span>Тост с авокадо</span><span class="price">$15</span></span><span class="about">хлеб на закваске, авокадо, яйцо пашот</span></li>
+            <li><span class="item"><span>Панкейки</span><span class="price">$14</span></span><span class="about">кленовый сироп, сливочное масло, ягоды</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="starters">
+          <h3>Закуски</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Тыквенный суп</span><span class="price">$10</span></span><span class="about">тыква, сливки, семечки, гренки</span></li>
+            <li><span class="item"><span>Брускетта с помидорами</span><span class="price">$11</span></span><span class="about">поджаренный хлеб, помидоры, базилик</span></li>
+            <li><span class="item"><span>Хумус с лепёшкой</span><span class="price">$11</span></span><span class="about">нут, тахини, оливковое масло</span></li>
+            <li><span class="item"><span>Запечённый картофель</span><span class="price">$8</span></span><span class="about">картофель, розмарин, чесночный соус</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="mains">
+          <h3>Горячее</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Паста с грибами</span><span class="price">$22</span></span><span class="about">тальятелле, грибы, сливки, пармезан</span></li>
+            <li><span class="item"><span>Запечённая курица</span><span class="price">$25</span></span><span class="about">половина курицы, картофель, лимон</span></li>
+            <li><span class="item"><span>Лосось на гриле</span><span class="price">$29</span></span><span class="about">лосось, стручковая фасоль, соус с укропом</span></li>
+            <li><span class="item"><span>Бургер Thursday</span><span class="price">$19</span></span><span class="about">говядина, чеддер, маринованные огурцы, картофель фри</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="desserts">
+          <h3>Десерты</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Яблочный пирог</span><span class="price">$10</span></span><span class="about">яблоки, корица, ванильное мороженое</span></li>
+            <li><span class="item"><span>Чизкейк</span><span class="price">$10</span></span><span class="about">сливочный сыр, ягодный соус</span></li>
+            <li><span class="item"><span>Шоколадный брауни</span><span class="price">$6</span></span><span class="about">тёмный шоколад, грецкие орехи</span></li>
+            <li><span class="item"><span>Булочка с корицей</span><span class="price">$6</span></span><span class="about">корица, глазурь из сливочного сыра</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="drinks">
+          <h3>Напитки</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>Эспрессо</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Фильтр-кофе</span><span class="price">$4.50</span></span></li>
+            <li><span class="item"><span>Капучино</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Горячий шоколад</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Чёрный или зелёный чай</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Домашний лимонад</span><span class="price">$6</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="visit" aria-labelledby="visit-title">
+      <img src="../images/room.jpg" alt="Зал кафе с длинным деревянным столом у большого окна" width="1200" height="900" loading="lazy">
+      <div>
+        <h2 id="visit-title">Приходите к нам</h2>
+        <dl>
+          <dt>Адрес</dt>
+          <dd>221 Linden Street, Portland, OR 97205, США</dd>
+          <dt>Часы работы</dt>
+          <dd>Каждый день, 9:00–21:00</dd>
+          <dt>Телефон</dt>
+          <dd><a href="tel:+17085550187">+1 (708) 555-0187</a></dd>
+          <dt>Почта</dt>
+          <dd>thursdaycafe@example.com</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Это демо-сайт, сделанный для портфолио.</strong> Thursday — вымышленное кафе. Адрес и номер телефона придуманы и не принадлежат настоящему заведению. Любое совпадение с реальным местом случайно.</p>
+    <p>Фото с Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
+    <p><a href="../legal.html" hreflang="en">Конфиденциальность и условия (на английском)</a></p>
+  </footer>
+</body>
+</html>
