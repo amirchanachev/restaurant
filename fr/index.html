@@ -373,6 +373,23 @@
       color: var(--muted);
     }
 
+    /* О кафе: текст и фото, на компьютере рядом */
+    .story {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .story p {
+      max-width: 36rem;
+      margin: 0 0 1rem;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
     /* Как нас найти */
     .visit {
       display: grid;
@@ -425,6 +442,11 @@
     @media (min-width: 1000px) {
       .dishes {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      .story {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
       }
 
       .visit {
@@ -493,6 +515,16 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <section id="about" class="story" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Notre histoire</h2>
+        <p>Thursday veut dire « jeudi » en anglais. Tout a commencé par des dîners : chaque jeudi, quelques amis cuisinaient pour les voisins dans une minuscule cuisine de Linden Street, et chaque semaine la table s’allongeait.</p>
+        <p>Bientôt, les gens ont commencé à demander quand aurait lieu le prochain jeudi. Alors nous avons ouvert un café où chaque jour ressemble à un jeudi : le plus dur de la semaine est derrière vous, et le week-end est presque là.</p>
+        <p>Nous cuisinons simplement, nous faisons de la pâtisserie chaque matin et nous servons du café de 9 h à 21 h.</p>
+      </div>
+      <img src="../images/about.jpg" alt="Barista derrière un comptoir avec des viennoiseries dans une vitrine" width="1200" height="900" loading="lazy">
     </section>
 
     <section id="menu" aria-labelledby="menu-title">
@@ -581,8 +613,8 @@
 
   <footer>
     <p><strong>Ceci est un site de démonstration créé pour un portfolio.</strong> Thursday est un café fictif. L’adresse et le numéro de téléphone sont inventés et n’appartiennent à aucun établissement réel. Toute ressemblance avec un lieu existant est fortuite.</p>
-    <p>Photos d’Unsplash : Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
-    <p><a href="../legal.html" hreflang="en">Confidentialité et conditions (en anglais)</a></p>
+    <p>Photos d’Unsplash : Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
+    <p><a href="legal.html">Confidentialité et conditions</a></p>
   </footer>
 </body>
 </html>

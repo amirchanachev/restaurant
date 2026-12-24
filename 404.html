@@ -15,6 +15,7 @@
       --cream: #F6F1E7;
       --green: #1F3329;
       --muted: #4A5A51;
+      --line: #DDD3C2;
     }
 
     * {
@@ -22,16 +23,27 @@
     }
 
     body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      min-height: 100svh;
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 1.125rem;
       line-height: 1.5;
       color: var(--green);
       background: var(--cream);
+    }
+
+    /* Четыре языка на одной странице: GitHub показывает одну 404 для всех.
+       Виден один блок: по умолчанию английский, а после нажатия на кнопку
+       языка - блок с этим id (#ru, #fr, #es). Без скриптов, только CSS */
+    .page {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    .page:target,
+    body:not(:has(.page:target)) #en {
+      display: flex;
     }
 
     /* Предупреждение: сайт вымышленный — как на главной */
@@ -44,6 +56,54 @@
       background: var(--green);
     }
 
+    /* Переключатель языков: матовое стекло, как на главной */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(246, 241, 231, 0.55);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--green);
+    }
+
+    /* Кнопка текущего языка тёмная */
+    body:not(:has(.page:target)) .lang a[href="#en"],
+    #en:target .lang a[href="#en"],
+    #ru:target .lang a[href="#ru"],
+    #fr:target .lang a[href="#fr"],
+    #es:target .lang a[href="#es"] {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .lang a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
     main {
       flex: 1;
       display: flex;
@@ -53,7 +113,7 @@
       width: 100%;
       max-width: 40rem;
       margin: 0 auto;
-      padding: 3rem 1rem;
+      padding: 2rem 1rem 3rem;
     }
 
     .cup {
@@ -103,7 +163,7 @@
     /* Отклик при нажатии: на телефоне наведения мышью нет */
     .button:active {
       color: var(--green);
-      background: #DDD3C2;
+      background: var(--line);
     }
 
     /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
@@ -127,20 +187,104 @@
   </style>
 </head>
 <body>
-  <p class="demo">Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.</p>
+  <div class="page" id="en" lang="en">
+    <p class="demo">Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.</p>
 
-  <main>
-    <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#1F3329"/>
-      <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
-      <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
-      <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
-      <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
-    </svg>
-    <h1>Page not found</h1>
-    <p>There is no page at this address. The menu and our hours are on the main page.</p>
-    <a class="button" href="/thursdaycafe/">Back to Thursday</a>
-    <p class="legal"><a href="/thursdaycafe/legal.html">Privacy &amp; Terms</a></p>
-  </main>
+    <nav class="lang" aria-label="Language">
+      <a href="#en" hreflang="en">EN</a>
+      <a href="#ru" hreflang="ru">RU</a>
+      <a href="#fr" hreflang="fr">FR</a>
+      <a href="#es" hreflang="es">ES</a>
+    </nav>
+
+    <main>
+      <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1F3329"/>
+        <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
+        <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
+        <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
+      </svg>
+      <h1>Page not found</h1>
+      <p>There is no page at this address. The menu and our hours are on the main page.</p>
+      <a class="button" href="/thursdaycafe/">Back to Thursday</a>
+      <p class="legal"><a href="/thursdaycafe/legal.html">Privacy &amp; Terms</a></p>
+    </main>
+  </div>
+
+  <div class="page" id="ru" lang="ru">
+    <p class="demo">Демо-сайт для портфолио. Thursday — вымышленное кафе: адрес и номер телефона придуманы.</p>
+
+    <nav class="lang" aria-label="Язык">
+      <a href="#en" hreflang="en">EN</a>
+      <a href="#ru" hreflang="ru">RU</a>
+      <a href="#fr" hreflang="fr">FR</a>
+      <a href="#es" hreflang="es">ES</a>
+    </nav>
+
+    <main>
+      <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1F3329"/>
+        <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
+        <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
+        <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
+      </svg>
+      <h1>Страница не найдена</h1>
+      <p>По этому адресу ничего нет. Меню и часы работы — на главной странице.</p>
+      <a class="button" href="/thursdaycafe/ru/">На главную</a>
+      <p class="legal"><a href="/thursdaycafe/ru/legal.html">Конфиденциальность и условия</a></p>
+    </main>
+  </div>
+
+  <div class="page" id="fr" lang="fr">
+    <p class="demo">Site de démonstration pour un portfolio. Thursday est un café fictif : l’adresse et le numéro de téléphone sont inventés.</p>
+
+    <nav class="lang" aria-label="Langue">
+      <a href="#en" hreflang="en">EN</a>
+      <a href="#ru" hreflang="ru">RU</a>
+      <a href="#fr" hreflang="fr">FR</a>
+      <a href="#es" hreflang="es">ES</a>
+    </nav>
+
+    <main>
+      <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1F3329"/>
+        <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
+        <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
+        <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
+      </svg>
+      <h1>Page introuvable</h1>
+      <p>Il n’y a pas de page à cette adresse. Le menu et nos horaires sont sur la page d’accueil.</p>
+      <a class="button" href="/thursdaycafe/fr/">Retour à Thursday</a>
+      <p class="legal"><a href="/thursdaycafe/fr/legal.html">Confidentialité et conditions</a></p>
+    </main>
+  </div>
+
+  <div class="page" id="es" lang="es">
+    <p class="demo">Sitio de demostración para un portafolio. Thursday es un café ficticio: la dirección y el número de teléfono son inventados.</p>
+
+    <nav class="lang" aria-label="Idioma">
+      <a href="#en" hreflang="en">EN</a>
+      <a href="#ru" hreflang="ru">RU</a>
+      <a href="#fr" hreflang="fr">FR</a>
+      <a href="#es" hreflang="es">ES</a>
+    </nav>
+
+    <main>
+      <svg class="cup" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1F3329"/>
+        <path d="M24 12c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M40 12c-3 4 3 6 0 10" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 28h32v8a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14z" fill="#F6F1E7"/>
+        <path d="M46 31h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F6F1E7" stroke-width="4"/>
+        <rect x="10" y="52" width="44" height="4" rx="2" fill="#F6F1E7"/>
+      </svg>
+      <h1>Página no encontrada</h1>
+      <p>No hay ninguna página en esta dirección. El menú y nuestro horario están en la página principal.</p>
+      <a class="button" href="/thursdaycafe/es/">Volver a Thursday</a>
+      <p class="legal"><a href="/thursdaycafe/es/legal.html">Privacidad y condiciones</a></p>
+    </main>
+  </div>
 </body>
 </html>

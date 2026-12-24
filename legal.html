@@ -20,6 +20,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Thursday, a demo cafe website: food on a wooden table">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/legal.html">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/legal.html">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/legal.html">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/legal.html">
   <style>
     :root {
       --cream: #F6F1E7;
@@ -72,6 +77,50 @@
       outline-offset: 3px;
     }
 
+    /* Переключатель языков: матовое стекло, как на главной.
+       Здесь он занимает своё место, чтобы не закрыть ссылку «назад» */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(246, 241, 231, 0.55);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--green);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .lang a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
     .back {
       display: inline-flex;
       white-space: nowrap;
@@ -82,7 +131,8 @@
 
     h1 {
       margin: 1rem 0 0.5rem;
-      font-size: clamp(2.25rem, 9vw, 3.5rem);
+      font-size: clamp(1.75rem, 8vw, 3.5rem);
+      overflow-wrap: break-word;
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.02em;
@@ -118,6 +168,13 @@
 <body>
   <p class="demo">Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.</p>
 
+  <nav class="lang" aria-label="Language">
+    <a href="legal.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a href="ru/legal.html" hreflang="ru" lang="ru">RU</a>
+    <a href="fr/legal.html" hreflang="fr" lang="fr">FR</a>
+    <a href="es/legal.html" hreflang="es" lang="es">ES</a>
+  </nav>
+
   <main>
     <a class="back" href="./">← Back to Thursday</a>
 
@@ -147,7 +204,7 @@
     </ul>
 
     <h2>Photos</h2>
-    <p>All photos come from Unsplash and are used under the <a href="https://unsplash.com/license">Unsplash License</a>, which allows free use. Authors: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
+    <p>All photos come from Unsplash and are used under the <a href="https://unsplash.com/license">Unsplash License</a>, which allows free use. Authors: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
 
     <p class="note">This page explains how this demo website works. It is not legal advice.</p>
   </main>

@@ -373,6 +373,23 @@
       color: var(--muted);
     }
 
+    /* О кафе: текст и фото, на компьютере рядом */
+    .story {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .story p {
+      max-width: 36rem;
+      margin: 0 0 1rem;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
     /* Как нас найти */
     .visit {
       display: grid;
@@ -425,6 +442,11 @@
     @media (min-width: 1000px) {
       .dishes {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      .story {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
       }
 
       .visit {
@@ -493,6 +515,16 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <section id="about" class="story" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">О нас</h2>
+        <p>Thursday по-английски значит «четверг». Всё началось с ужинов: каждый четверг несколько друзей готовили для соседей на крошечной кухне на Linden Street, и с каждой неделей стол становился всё длиннее.</p>
+        <p>Скоро люди начали спрашивать, когда следующий четверг. Тогда мы открыли кафе, где каждый день похож на четверг: самая трудная часть недели позади, а выходные уже совсем близко.</p>
+        <p>Мы готовим простую еду, каждое утро печём и варим кофе с 9:00 до 21:00.</p>
+      </div>
+      <img src="../images/about.jpg" alt="Бариста за стойкой со свежей выпечкой в витрине" width="1200" height="900" loading="lazy">
     </section>
 
     <section id="menu" aria-labelledby="menu-title">
@@ -581,8 +613,8 @@
 
   <footer>
     <p><strong>Это демо-сайт, сделанный для портфолио.</strong> Thursday — вымышленное кафе. Адрес и номер телефона придуманы и не принадлежат настоящему заведению. Любое совпадение с реальным местом случайно.</p>
-    <p>Фото с Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
-    <p><a href="../legal.html" hreflang="en">Конфиденциальность и условия (на английском)</a></p>
+    <p>Фото с Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
+    <p><a href="legal.html">Конфиденциальность и условия</a></p>
   </footer>
 </body>
 </html>

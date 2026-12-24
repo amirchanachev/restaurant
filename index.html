@@ -373,6 +373,23 @@
       color: var(--muted);
     }
 
+    /* О кафе: текст и фото, на компьютере рядом */
+    .story {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .story p {
+      max-width: 36rem;
+      margin: 0 0 1rem;
+    }
+
+    .story img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
     /* Как нас найти */
     .visit {
       display: grid;
@@ -425,6 +442,11 @@
     @media (min-width: 1000px) {
       .dishes {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      .story {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
       }
 
       .visit {
@@ -493,6 +515,16 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <section id="about" class="story" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About us</h2>
+        <p>Thursday began as a supper club. Every Thursday a few friends cooked dinner for the neighbours in a tiny kitchen on Linden Street, and every week the table got longer.</p>
+        <p>Soon people started asking when the next Thursday was. So we opened a cafe where every day feels like one: the hardest part of the week is behind you, and the weekend is almost here.</p>
+        <p>We cook simple food, bake every morning and keep the coffee coming from 9 AM to 9 PM.</p>
+      </div>
+      <img src="images/about.jpg" alt="Barista behind a counter with fresh pastries in a glass case" width="1200" height="900" loading="lazy">
     </section>
 
     <section id="menu" aria-labelledby="menu-title">
@@ -581,7 +613,7 @@
 
   <footer>
     <p><strong>This is a demo website made for a portfolio.</strong> Thursday is a fictional cafe. The address and phone number are made up and do not belong to a real business. Any match with a real place is accidental.</p>
-    <p>Photos from Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov.</p>
+    <p>Photos from Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
     <p><a href="legal.html">Privacy &amp; Terms</a></p>
   </footer>
 </body>

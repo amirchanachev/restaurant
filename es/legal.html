@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad y condiciones — Thursday (sitio de demostración)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <meta name="description" content="Privacidad y condiciones del sitio de demostración Thursday: no recopila datos, no usa cookies y no vende nada.">
+  <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thursday (sitio de demostración)">
+  <meta property="og:title" content="Privacidad y condiciones — Thursday (sitio de demostración)">
+  <meta property="og:description" content="El sitio de demostración Thursday no recopila datos, no usa cookies y no vende nada.">
+  <meta property="og:url" content="https://amirchanachev.github.io/thursdaycafe/es/legal.html">
+  <meta property="og:image" content="https://amirchanachev.github.io/thursdaycafe/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thursday, sitio de demostración de un café: platos sobre una mesa de madera">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/legal.html">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/legal.html">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/legal.html">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/legal.html">
+  <style>
+    :root {
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--green);
+      background: var(--cream);
+    }
+
+    /* Предупреждение: сайт вымышленный — как на главной */
+    .demo {
+      margin: 0;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    a {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:active {
+      color: #A8442A;
+    }
+
+    /* Переход клавишей Tab: у ссылки видна рамка */
+    a:focus-visible {
+      outline: 3px solid #A8442A;
+      outline-offset: 3px;
+    }
+
+    /* Переключатель языков: матовое стекло, как на главной.
+       Здесь он занимает своё место, чтобы не закрыть ссылку «назад» */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      background: rgba(246, 241, 231, 0.55);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--green);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    .lang a:active {
+      color: var(--green);
+      background: var(--line);
+    }
+
+    .back {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 1rem 0 0.5rem;
+      font-size: clamp(1.75rem, 8vw, 3.5rem);
+      overflow-wrap: break-word;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 2.25rem 0 0.5rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+
+    p,
+    ul {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    .note {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Sitio de demostración para un portafolio. Thursday es un café ficticio: la dirección y el número de teléfono son inventados.</p>
+
+  <nav class="lang" aria-label="Idioma">
+    <a href="../legal.html" hreflang="en" lang="en">EN</a>
+    <a href="../ru/legal.html" hreflang="ru" lang="ru">RU</a>
+    <a href="../fr/legal.html" hreflang="fr" lang="fr">FR</a>
+    <a href="legal.html" hreflang="es" lang="es" aria-current="page">ES</a>
+  </nav>
+
+  <main>
+    <a class="back" href="./">← Volver a Thursday</a>
+
+    <h1>Privacidad y condiciones</h1>
+
+    <h2>Sobre este sitio</h2>
+    <p>Este es un sitio de demostración creado para un portafolio. Thursday es un café ficticio. La dirección, el número de teléfono, el correo, el menú y los precios son inventados y no pertenecen a ningún negocio real. Cualquier parecido con un lugar o una persona reales es pura coincidencia.</p>
+
+    <h2>Privacidad</h2>
+    <p>Este sitio no recopila ningún dato personal. En concreto:</p>
+    <ul>
+      <li>no tiene formularios, registro ni inicio de sesión, así que nunca escribes nada;</li>
+      <li>no usa cookies ni guarda nada en tu navegador;</li>
+      <li>no usa analítica, seguimiento, anuncios ni botones de redes sociales;</li>
+      <li>no carga nada de otros sitios: todos los textos, imágenes y estilos vienen de este sitio.</li>
+    </ul>
+    <p>Como no hay cookies, no hace falta ningún aviso ni consentimiento de cookies.</p>
+
+    <h2>Alojamiento</h2>
+    <p>El sitio está alojado en GitHub Pages. Como cualquier servidor web, GitHub puede guardar registros técnicos de las visitas, como tu dirección IP, por seguridad. Se explica en la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a> (en inglés). El autor de este sitio no ve ni usa esos registros.</p>
+
+    <h2>Condiciones</h2>
+    <ul>
+      <li>En este sitio no se vende nada. Aquí no puedes pedir, pagar ni reservar mesa, así que no hay pagos ni reembolsos.</li>
+      <li>El menú y los precios son ejemplos, no una oferta.</li>
+      <li>El enlace del teléfono abre tu aplicación de llamadas. El número está reservado para ejemplos y no llega a ninguna cafetería real.</li>
+    </ul>
+
+    <h2>Fotos</h2>
+    <p>Todas las fotos vienen de Unsplash y se usan bajo la <a href="https://unsplash.com/license">Unsplash License</a>, que permite usarlas libremente. Autores: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
+
+    <p class="note">Esta página explica cómo funciona este sitio de demostración. No es asesoramiento legal.</p>
+  </main>
+</body>
+</html>

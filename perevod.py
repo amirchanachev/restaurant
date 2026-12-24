@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Собирает русскую, французскую и испанскую главные из английской.
+"""Собирает русские, французские и испанские страницы из английских.
 
     python3 perevod.py
 
-Берёт index.html, заменяет в нём каждую английскую фразу переводом и пишет
-ru/index.html, fr/index.html, es/index.html. Если какой-то английской фразы
-в index.html больше нет (её поменяли), скрипт останавливается и называет её:
-тогда поправь фразу и переводы здесь и запусти снова.
+Берёт index.html и legal.html, заменяет в них каждую английскую фразу
+переводом и пишет ru/, fr/, es/ (index.html и legal.html в каждой папке).
+Если какой-то английской фразы больше нет (её поменяли), скрипт
+останавливается и называет её: тогда поправь фразу и переводы здесь
+и запусти снова.
 """
 
 import sys
@@ -136,9 +137,28 @@ T = {
         "<strong>Este es un sitio de demostración creado para un portafolio.</strong> Thursday es un café ficticio. La dirección y el número de teléfono son inventados y no pertenecen a ningún negocio real. Cualquier parecido con un lugar real es pura coincidencia."),
     "Photos from Unsplash:": ("Фото с Unsplash:", "Photos d’Unsplash :", "Fotos de Unsplash:"),
     '<a href="legal.html">Privacy &amp; Terms</a>': (
-        '<a href="../legal.html" hreflang="en">Конфиденциальность и условия (на английском)</a>',
-        '<a href="../legal.html" hreflang="en">Confidentialité et conditions (en anglais)</a>',
-        '<a href="../legal.html" hreflang="en">Privacidad y condiciones (en inglés)</a>'),
+        '<a href="legal.html">Конфиденциальность и условия</a>',
+        '<a href="legal.html">Confidentialité et conditions</a>',
+        '<a href="legal.html">Privacidad y condiciones</a>'),
+
+    # О кафе
+    ">About us<": (">О нас<", ">Notre histoire<", ">Sobre nosotros<"),
+    "Thursday began as a supper club. Every Thursday a few friends cooked dinner for the neighbours in a tiny kitchen on Linden Street, and every week the table got longer.": (
+        "Thursday по-английски значит «четверг». Всё началось с ужинов: каждый четверг несколько друзей готовили для соседей на крошечной кухне на Linden Street, и с каждой неделей стол становился всё длиннее.",
+        "Thursday veut dire « jeudi » en anglais. Tout a commencé par des dîners : chaque jeudi, quelques amis cuisinaient pour les voisins dans une minuscule cuisine de Linden Street, et chaque semaine la table s’allongeait.",
+        "Thursday significa «jueves» en inglés. Todo empezó con unas cenas: cada jueves, unos amigos cocinaban para los vecinos en una cocina diminuta de Linden Street, y cada semana la mesa se hacía más larga."),
+    "Soon people started asking when the next Thursday was. So we opened a cafe where every day feels like one: the hardest part of the week is behind you, and the weekend is almost here.": (
+        "Скоро люди начали спрашивать, когда следующий четверг. Тогда мы открыли кафе, где каждый день похож на четверг: самая трудная часть недели позади, а выходные уже совсем близко.",
+        "Bientôt, les gens ont commencé à demander quand aurait lieu le prochain jeudi. Alors nous avons ouvert un café où chaque jour ressemble à un jeudi : le plus dur de la semaine est derrière vous, et le week-end est presque là.",
+        "Pronto la gente empezó a preguntar cuándo sería el próximo jueves. Así que abrimos un café donde cada día se parece a un jueves: lo más difícil de la semana ya ha pasado y el fin de semana está a la vuelta de la esquina."),
+    "We cook simple food, bake every morning and keep the coffee coming from 9 AM to 9 PM.": (
+        "Мы готовим простую еду, каждое утро печём и варим кофе с 9:00 до 21:00.",
+        "Nous cuisinons simplement, nous faisons de la pâtisserie chaque matin et nous servons du café de 9 h à 21 h.",
+        "Cocinamos comida sencilla, horneamos cada mañana y servimos café de 9:00 a 21:00."),
+    "Barista behind a counter with fresh pastries in a glass case": (
+        "Бариста за стойкой со свежей выпечкой в витрине",
+        "Barista derrière un comptoir avec des viennoiseries dans une vitrine",
+        "Barista detrás de una barra con bollería recién hecha en una vitrina"),
 }
 
 # Состав блюд: в меню с маленькой буквы, в карточках фирменных блюд с большой
@@ -168,6 +188,97 @@ for en, tr in SOSTAV.items():
     if en in FIRMENNYE:
         T[">" + en[0].upper() + en[1:] + "<"] = tuple(">" + t[0].upper() + t[1:] + "<" for t in tr)
 
+# Страница «Privacy & Terms»: общие с главной фразы берём из T
+OBSHCHIE = [
+    "Demo website for a portfolio. Thursday is a fictional cafe: the address and phone number are made up.",
+    'content="Thursday (demo site)"',
+    "Thursday, a demo cafe website: food on a wooden table",
+    'aria-label="Language"',
+]
+TL = {k: T[k] for k in OBSHCHIE}
+TL.update({
+    "Privacy &amp; Terms — Thursday (demo site)": (
+        "Конфиденциальность и условия — Thursday (демо-сайт)",
+        "Confidentialité et conditions — Thursday (site de démonstration)",
+        "Privacidad y condiciones — Thursday (sitio de demostración)"),
+    "Privacy and terms of the Thursday demo website: it collects no data, uses no cookies and sells nothing.": (
+        "Конфиденциальность и условия демо-сайта Thursday: он не собирает данных, не использует cookies и ничего не продаёт.",
+        "Confidentialité et conditions du site de démonstration Thursday : il ne collecte aucune donnée, n’utilise pas de cookies et ne vend rien.",
+        "Privacidad y condiciones del sitio de demostración Thursday: no recopila datos, no usa cookies y no vende nada."),
+    "The Thursday demo website collects no data, uses no cookies and sells nothing.": (
+        "Демо-сайт Thursday не собирает данных, не использует cookies и ничего не продаёт.",
+        "Le site de démonstration Thursday ne collecte aucune donnée, n’utilise pas de cookies et ne vend rien.",
+        "El sitio de demostración Thursday no recopila datos, no usa cookies y no vende nada."),
+    "← Back to Thursday": ("← Назад к Thursday", "← Retour à Thursday", "← Volver a Thursday"),
+    # &shy; - мягкий перенос: длинное слово переносится с дефисом, только если не влезает
+    "<h1>Privacy &amp; Terms</h1>": ("<h1>Конфиденци&shy;альность и условия</h1>", "<h1>Confidentialité et conditions</h1>", "<h1>Privacidad y condiciones</h1>"),
+    ">About this website<": (">Об этом сайте<", ">À propos de ce site<", ">Sobre este sitio<"),
+    "This is a demo website made for a portfolio. Thursday is a fictional cafe. The address, phone number, email, menu and prices are made up and do not belong to a real business. Any match with a real place or person is accidental.": (
+        "Это демо-сайт, сделанный для портфолио. Thursday — вымышленное кафе. Адрес, номер телефона, почта, меню и цены придуманы и не принадлежат настоящему заведению. Любое совпадение с реальным местом или человеком случайно.",
+        "Ceci est un site de démonstration créé pour un portfolio. Thursday est un café fictif. L’adresse, le numéro de téléphone, l’e-mail, le menu et les prix sont inventés et n’appartiennent à aucun établissement réel. Toute ressemblance avec un lieu ou une personne existants est fortuite.",
+        "Este es un sitio de demostración creado para un portafolio. Thursday es un café ficticio. La dirección, el número de teléfono, el correo, el menú y los precios son inventados y no pertenecen a ningún negocio real. Cualquier parecido con un lugar o una persona reales es pura coincidencia."),
+    "<h2>Privacy</h2>": ("<h2>Конфиденци&shy;альность</h2>", "<h2>Confidentialité</h2>", "<h2>Privacidad</h2>"),
+    "This website does not collect any personal data. In particular, it:": (
+        "Этот сайт не собирает никаких личных данных. В частности, на нём:",
+        "Ce site ne collecte aucune donnée personnelle. En particulier, il :",
+        "Este sitio no recopila ningún dato personal. En concreto:"),
+    "has no forms, sign-up or login, so you never type in anything;": (
+        "нет форм, регистрации и входа, поэтому вы ничего не вводите;",
+        "n’a ni formulaire, ni inscription, ni connexion : vous ne saisissez jamais rien ;",
+        "no tiene formularios, registro ni inicio de sesión, así que nunca escribes nada;"),
+    "sets no cookies and does not store anything in your browser;": (
+        "нет cookies, и в вашем браузере ничего не сохраняется;",
+        "ne dépose aucun cookie et ne stocke rien dans votre navigateur ;",
+        "no usa cookies ni guarda nada en tu navegador;"),
+    "uses no analytics, tracking, ads or social media buttons;": (
+        "нет аналитики, слежки, рекламы и кнопок соцсетей;",
+        "n’utilise ni outils d’analyse, ni suivi, ni publicité, ni boutons de réseaux sociaux ;",
+        "no usa analítica, seguimiento, anuncios ni botones de redes sociales;"),
+    "loads nothing from other websites: all text, pictures and styles come from this site.": (
+        "ничего не загружается с других сайтов: все тексты, картинки и стили — с этого сайта.",
+        "ne charge rien depuis d’autres sites : tous les textes, images et styles viennent de ce site.",
+        "no carga nada de otros sitios: todos los textos, imágenes y estilos vienen de este sitio."),
+    "Because there are no cookies, no cookie banner or cookie consent is needed.": (
+        "Раз cookies нет, баннер о cookies и согласие на них не нужны.",
+        "Comme il n’y a pas de cookies, aucun bandeau ni consentement aux cookies n’est nécessaire.",
+        "Como no hay cookies, no hace falta ningún aviso ni consentimiento de cookies."),
+    "<h2>Hosting</h2>": ("<h2>Хостинг</h2>", "<h2>Hébergement</h2>", "<h2>Alojamiento</h2>"),
+    "The website is hosted on GitHub Pages. Like any web server, GitHub may keep technical logs of visits, such as your IP address, for security. This is described in the ": (
+        "Сайт размещён на GitHub Pages. Как и любой веб-сервер, GitHub может хранить технические записи о посещениях, например ваш IP-адрес, ради безопасности. Об этом написано в ",
+        "Le site est hébergé sur GitHub Pages. Comme tout serveur web, GitHub peut conserver des journaux techniques des visites, par exemple votre adresse IP, pour des raisons de sécurité. C’est expliqué dans la ",
+        "El sitio está alojado en GitHub Pages. Como cualquier servidor web, GitHub puede guardar registros técnicos de las visitas, como tu dirección IP, por seguridad. Se explica en la "),
+    ">GitHub Privacy Statement</a>. The author of this website does not see or use those logs.": (
+        ">Заявлении GitHub о конфиденциальности</a> (на английском). Автор сайта эти записи не видит и не использует.",
+        ">Déclaration de confidentialité de GitHub</a> (en anglais). L’auteur de ce site ne voit ni n’utilise ces journaux.",
+        ">Declaración de privacidad de GitHub</a> (en inglés). El autor de este sitio no ve ni usa esos registros."),
+    "<h2>Terms</h2>": ("<h2>Условия</h2>", "<h2>Conditions</h2>", "<h2>Condiciones</h2>"),
+    "Nothing is sold on this website. You cannot order, pay or book a table here, so there are no payments and no refunds.": (
+        "На сайте ничего не продаётся. Здесь нельзя заказать, оплатить или забронировать столик, поэтому нет ни оплаты, ни возврата денег.",
+        "Rien n’est vendu sur ce site. On ne peut ni commander, ni payer, ni réserver une table ici : il n’y a donc ni paiement ni remboursement.",
+        "En este sitio no se vende nada. Aquí no puedes pedir, pagar ni reservar mesa, así que no hay pagos ni reembolsos."),
+    "The menu and prices are examples. They are not an offer.": (
+        "Меню и цены — это примеры, а не предложение.",
+        "Le menu et les prix sont des exemples, pas une offre.",
+        "El menú y los precios son ejemplos, no una oferta."),
+    "The phone link opens your phone app. The number is reserved for examples and does not reach a real cafe.": (
+        "Ссылка с телефоном открывает приложение для звонков. Номер зарезервирован для примеров и не ведёт в настоящее кафе.",
+        "Le lien du téléphone ouvre votre application d’appel. Le numéro est réservé aux exemples et ne mène à aucun vrai café.",
+        "El enlace del teléfono abre tu aplicación de llamadas. El número está reservado para ejemplos y no llega a ninguna cafetería real."),
+    "<h2>Photos</h2>": ("<h2>Фото</h2>", "<h2>Photos</h2>", "<h2>Fotos</h2>"),
+    "All photos come from Unsplash and are used under the ": (
+        "Все фото взяты с Unsplash и используются по лицензии ",
+        "Toutes les photos viennent d’Unsplash et sont utilisées sous la ",
+        "Todas las fotos vienen de Unsplash y se usan bajo la "),
+    ">Unsplash License</a>, which allows free use. Authors:": (
+        ">Unsplash License</a>, она разрешает свободное использование. Авторы:",
+        ">Unsplash License</a>, qui en permet l’usage libre. Auteurs :",
+        ">Unsplash License</a>, que permite usarlas libremente. Autores:"),
+    "This page explains how this demo website works. It is not legal advice.": (
+        "Эта страница объясняет, как устроен этот демо-сайт. Это не юридическая консультация.",
+        "Cette page explique le fonctionnement de ce site de démonstration. Ce n’est pas un conseil juridique.",
+        "Esta página explica cómo funciona este sitio de demostración. No es asesoramiento legal."),
+})
+
 LANG_NAV_EN = """  <nav class="lang" aria-label="Language">
     <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
     <a href="ru/" hreflang="ru" lang="ru">RU</a>
@@ -176,45 +287,58 @@ LANG_NAV_EN = """  <nav class="lang" aria-label="Language">
   </nav>"""
 
 
-def lang_nav(cur):
-    """Переключатель для страницы в папке cur/: свой язык тёмный, остальные - ссылки"""
+LANG_NAV_LEGAL_EN = """  <nav class="lang" aria-label="Language">
+    <a href="legal.html" hreflang="en" lang="en" aria-current="page">EN</a>
+    <a href="ru/legal.html" hreflang="ru" lang="ru">RU</a>
+    <a href="fr/legal.html" hreflang="fr" lang="fr">FR</a>
+    <a href="es/legal.html" hreflang="es" lang="es">ES</a>
+  </nav>"""
+
+
+def lang_nav(cur, page=""):
+    """Переключатель для страницы в папке cur/: свой язык тёмный, остальные - ссылки.
+    page - имя файла ("" для главной, "legal.html" для правил)"""
     rows = []
     for code in LANGS:
-        href = "./" if code == cur else ("../" if code == "en" else f"../{code}/")
+        folder = "./" if code == cur else ("../" if code == "en" else f"../{code}/")
+        href = page if (code == cur and page) else folder + page
         mark = ' aria-current="page"' if code == cur else ""
         rows.append(f'    <a href="{href}" hreflang="{code}" lang="{code}"{mark}>{code.upper()}</a>')
     return '  <nav class="lang" aria-label="Language">\n' + "\n".join(rows) + "\n  </nav>"
 
 
-def build(src, i, code):
+def build(src, i, code, name, table, nav_en, page):
     out = src
+    url_en = SITE + page
     # Сначала служебное: язык страницы, переключатель, адреса файлов
     fixed = [
         ('<html lang="en">', f'<html lang="{code}">'),
-        (LANG_NAV_EN, lang_nav(code)),
-        (f'<meta property="og:url" content="{SITE}">', f'<meta property="og:url" content="{SITE}{code}/">'),
+        (nav_en, lang_nav(code, page)),
+        (f'<meta property="og:url" content="{url_en}">', f'<meta property="og:url" content="{SITE}{code}/{page}">'),
         ('href="images/', 'href="../images/'),
-        ('src="images/', 'src="../images/'),
-        ('srcset="images/', 'srcset="../images/'),
     ]
+    if name == "index.html":
+        fixed += [('src="images/', 'src="../images/'), ('srcset="images/', 'srcset="../images/')]
     for en, tr in fixed:
         if en not in out:
-            sys.exit(f"в index.html нет: {en}")
+            sys.exit(f"в {name} нет: {en}")
         out = out.replace(en, tr)
     # Потом текст: длинные фразы раньше коротких, чтобы короткая не испортила длинную
-    for en in sorted(T, key=len, reverse=True):
+    for en in sorted(table, key=len, reverse=True):
         if en not in out:
-            sys.exit(f"в index.html нет фразы: {en}\nпоправь её в perevod.py и запусти снова")
-        out = out.replace(en, T[en][i])
+            sys.exit(f"в {name} нет фразы: {en}\nпоправь её в perevod.py и запусти снова")
+        out = out.replace(en, table[en][i])
     return out
 
 
 def main():
-    src = (ROOT / "index.html").read_text(encoding="utf-8")
-    for i, code in enumerate(["ru", "fr", "es"]):
-        (ROOT / code).mkdir(exist_ok=True)
-        (ROOT / code / "index.html").write_text(build(src, i, code), encoding="utf-8")
-        print(f"готово: {code}/index.html")
+    pages = [("index.html", T, LANG_NAV_EN, ""), ("legal.html", TL, LANG_NAV_LEGAL_EN, "legal.html")]
+    for name, table, nav_en, page in pages:
+        src = (ROOT / name).read_text(encoding="utf-8")
+        for i, code in enumerate(["ru", "fr", "es"]):
+            (ROOT / code).mkdir(exist_ok=True)
+            (ROOT / code / name).write_text(build(src, i, code, name, table, nav_en, page), encoding="utf-8")
+            print(f"готово: {code}/{name}")
 
 
 if __name__ == "__main__":
