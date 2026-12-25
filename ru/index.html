@@ -26,11 +26,35 @@
   <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/">
   <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/">
   <style>
+    /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
+       включён тёмный режим, те же имена получают тёмные цвета (ниже) */
     :root {
+      color-scheme: light dark;
       --cream: #F6F1E7;
       --green: #1F3329;
       --muted: #4A5A51;
       --line: #DDD3C2;
+      --bg: var(--cream);      /* фон страницы */
+      --text: var(--green);    /* основной текст */
+      --card: #fff;            /* карточки блюд */
+      --accent: #A8442A;       /* рамка при Tab и нажатая ссылка */
+      --glass: rgba(246, 241, 231, 0.55);   /* стекло переключателя языков */
+      --glass-edge: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Тёмная тема: включается сама, если на устройстве выбран тёмный режим.
+       Полоса сверху, подвал и первый экран тёмные и днём, их не трогаем */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --muted: #AEB9B2;
+        --line: #34443B;
+        --bg: #141C18;
+        --text: #ECE5D6;
+        --card: #1E2A24;
+        --accent: #F0A07A;
+        --glass: rgba(20, 28, 24, 0.55);
+        --glass-edge: rgba(255, 255, 255, 0.18);
+      }
     }
 
     * {
@@ -46,8 +70,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 1.125rem;
       line-height: 1.5;
-      color: var(--green);
-      background: var(--cream);
+      color: var(--text);
+      background: var(--bg);
     }
 
     main {
@@ -69,7 +93,7 @@
 
     /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
     a:focus-visible {
-      outline: 3px solid #A8442A;
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -82,7 +106,7 @@
 
     /* Обычные ссылки в тексте: при нажатии становятся терракотовыми */
     a:active {
-      color: #A8442A;
+      color: var(--accent);
     }
 
     h2 {
@@ -113,9 +137,9 @@
       width: fit-content;
       margin: 0.75rem 0.75rem calc(-50px - 0.75rem) auto;
       padding: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--glass-edge);
       border-radius: 999px;
-      background: rgba(246, 241, 231, 0.55);
+      background: var(--glass);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       backdrop-filter: blur(12px) saturate(150%);
       box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
@@ -133,16 +157,16 @@
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      color: var(--green);
+      color: var(--text);
     }
 
     .lang a[aria-current="page"] {
-      color: var(--cream);
-      background: var(--green);
+      color: var(--bg);
+      background: var(--text);
     }
 
     .lang a:active {
-      color: var(--green);
+      color: var(--text);
       background: var(--line);
     }
 
@@ -263,7 +287,7 @@
     .dish {
       overflow: hidden;
       border-radius: 12px;
-      background: #fff;
+      background: var(--card);
     }
 
     .dish img {
@@ -299,7 +323,7 @@
       gap: 0.5rem;
       margin: 0 -1rem 1rem;
       padding: 0.75rem 1rem;
-      background: var(--cream);
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
 
@@ -314,7 +338,7 @@
       align-items: center;
       min-height: 44px;
       padding: 0 1rem;
-      border: 1px solid var(--green);
+      border: 1px solid var(--text);
       border-radius: 999px;
       font-size: 1rem;
       font-weight: 600;
@@ -324,12 +348,12 @@
 
     .menu-nav a:hover,
     .menu-nav a:focus-visible {
-      color: var(--cream);
-      background: var(--green);
+      color: var(--bg);
+      background: var(--text);
     }
 
     .menu-nav a:active {
-      color: var(--green);
+      color: var(--text);
       background: var(--line);
     }
 
@@ -390,6 +414,39 @@
       border-radius: 12px;
     }
 
+    /* Галерея: на телефоне лента, которую листают пальцем вбок,
+       на планшете сетка 3 на 2, на компьютере все 6 в ряд */
+    .gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 72%;
+      gap: 0.75rem;
+      margin: 0 -1rem;
+      padding: 0 1rem 0.75rem;
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 1rem;
+    }
+
+    .gallery li {
+      scroll-snap-align: start;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    /* Ленту можно листать и стрелками, после Tab: рамка как у ссылок */
+    .gallery:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* Как нас найти */
     .visit {
       display: grid;
@@ -432,6 +489,14 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .gallery {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+      }
+
       .menu-columns {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -442,6 +507,10 @@
     @media (min-width: 1000px) {
       .dishes {
         grid-template-columns: repeat(4, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: repeat(6, 1fr);
       }
 
       .story {
@@ -468,8 +537,10 @@
 
   <header class="hero">
     <picture>
+      <source media="(max-width: 640px)" type="image/webp" srcset="../images/hero-phone.webp">
       <source media="(max-width: 640px)" srcset="../images/hero-phone.jpg">
-      <img src="../images/hero.jpg" alt="Тарелки с едой на деревянном столе, вид сверху">
+      <source type="image/webp" srcset="../images/hero.webp">
+      <img src="../images/hero.jpg" alt="Тарелки с едой на деревянном столе, вид сверху" fetchpriority="high">
     </picture>
     <div class="hero-text">
       <h1>Thursday</h1>
@@ -487,28 +558,40 @@
       <h2 id="signature-title">Четыре фирменных блюда</h2>
       <ul class="dishes">
         <li class="dish">
-          <img src="../images/omelette.jpg" alt="Омлет с салатом и тостом на тарелке" width="800" height="600" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="../images/omelette.webp">
+            <img src="../images/omelette.jpg" alt="Омлет с салатом и тостом на тарелке" width="800" height="600" loading="lazy">
+          </picture>
           <div class="dish-text">
             <h3><span>Омлет с сыром и зеленью</span> <span class="price">$15</span></h3>
             <p>Три яйца, фета, укроп, тост</p>
           </div>
         </li>
         <li class="dish">
-          <img src="../images/soup.jpg" alt="Тарелка тыквенного супа с фетой и тыквенными семечками" width="800" height="600" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="../images/soup.webp">
+            <img src="../images/soup.jpg" alt="Тарелка тыквенного супа с фетой и тыквенными семечками" width="800" height="600" loading="lazy">
+          </picture>
           <div class="dish-text">
             <h3><span>Тыквенный суп</span> <span class="price">$10</span></h3>
             <p>Тыква, сливки, семечки, гренки</p>
           </div>
         </li>
         <li class="dish">
-          <img src="../images/pasta.jpg" alt="Тальятелле с грибами и зеленью" width="800" height="600" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="../images/pasta.webp">
+            <img src="../images/pasta.jpg" alt="Тальятелле с грибами и зеленью" width="800" height="600" loading="lazy">
+          </picture>
           <div class="dish-text">
             <h3><span>Паста с грибами</span> <span class="price">$22</span></h3>
             <p>Тальятелле, грибы, сливки, пармезан</p>
           </div>
         </li>
         <li class="dish">
-          <img src="../images/pie.jpg" alt="Кусок яблочного пирога рядом с яблоком" width="800" height="600" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="../images/pie.webp">
+            <img src="../images/pie.jpg" alt="Кусок яблочного пирога рядом с яблоком" width="800" height="600" loading="lazy">
+          </picture>
           <div class="dish-text">
             <h3><span>Яблочный пирог</span> <span class="price">$10</span></h3>
             <p>Яблоки, корица, ванильное мороженое</p>
@@ -524,7 +607,52 @@
         <p>Скоро люди начали спрашивать, когда следующий четверг. Тогда мы открыли кафе, где каждый день похож на четверг: самая трудная часть недели позади, а выходные уже совсем близко.</p>
         <p>Мы готовим простую еду, каждое утро печём и варим кофе с 9:00 до 21:00.</p>
       </div>
-      <img src="../images/about.jpg" alt="Бариста за стойкой со свежей выпечкой в витрине" width="1200" height="900" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="../images/about.webp">
+        <img src="../images/about.jpg" alt="Бариста за стойкой со свежей выпечкой в витрине" width="1200" height="900" loading="lazy">
+      </picture>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Один день в Thursday</h2>
+      <ul class="gallery" tabindex="0" aria-label="Фото кафе">
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-cappuccino.webp">
+            <img src="../images/g-cappuccino.jpg" alt="Капучино с листиком на пенке на круглом деревянном столе" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-croissant.webp">
+            <img src="../images/g-croissant.jpg" alt="Свежие круассаны горкой на подносе у прилавка" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-pour.webp">
+            <img src="../images/g-pour.jpg" alt="Кофе льётся в белую чашку на подносе" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-pancakes.webp">
+            <img src="../images/g-pancakes.jpg" alt="Стопка панкейков с черникой рядом со стаканом апельсинового сока" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-room.webp">
+            <img src="../images/g-room.jpg" alt="Стойка кафе с лампочками под потолком и деревянными столами" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/webp" srcset="../images/g-table.webp">
+            <img src="../images/g-table.jpg" alt="Длинный стол, накрытый к ужину, со свечами и общими блюдами" width="600" height="800" loading="lazy">
+          </picture>
+        </li>
+      </ul>
     </section>
 
     <section id="menu" aria-labelledby="menu-title">
@@ -594,7 +722,10 @@
     </section>
 
     <section id="visit" class="visit" aria-labelledby="visit-title">
-      <img src="../images/room.jpg" alt="Зал кафе с длинным деревянным столом у большого окна" width="1200" height="900" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="../images/room.webp">
+        <img src="../images/room.jpg" alt="Зал кафе с длинным деревянным столом у большого окна" width="1200" height="900" loading="lazy">
+      </picture>
       <div>
         <h2 id="visit-title">Приходите к нам</h2>
         <dl>
@@ -613,7 +744,7 @@
 
   <footer>
     <p><strong>Это демо-сайт, сделанный для портфолио.</strong> Thursday — вымышленное кафе. Адрес и номер телефона придуманы и не принадлежат настоящему заведению. Любое совпадение с реальным местом случайно.</p>
-    <p>Фото с Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang.</p>
+    <p>Фото с Unsplash: Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang, Nathan Dumlao, Kavita Joshi Rai, Devin Avery, Calum Lewis, Clifford, Stephanie McCabe.</p>
     <p><a href="legal.html">Конфиденциальность и условия</a></p>
   </footer>
 </body>

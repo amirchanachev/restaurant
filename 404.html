@@ -11,11 +11,35 @@
   <link rel="icon" href="/thursdaycafe/images/icon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex">
   <style>
+    /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
+       включён тёмный режим, те же имена получают тёмные цвета (ниже) */
     :root {
+      color-scheme: light dark;
       --cream: #F6F1E7;
       --green: #1F3329;
       --muted: #4A5A51;
       --line: #DDD3C2;
+      --bg: var(--cream);      /* фон страницы */
+      --text: var(--green);    /* основной текст */
+      --card: #fff;            /* карточки блюд */
+      --accent: #A8442A;       /* рамка при Tab и нажатая ссылка */
+      --glass: rgba(246, 241, 231, 0.55);   /* стекло переключателя языков */
+      --glass-edge: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Тёмная тема: включается сама, если на устройстве выбран тёмный режим.
+       Полоса сверху, подвал и первый экран тёмные и днём, их не трогаем */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --muted: #AEB9B2;
+        --line: #34443B;
+        --bg: #141C18;
+        --text: #ECE5D6;
+        --card: #1E2A24;
+        --accent: #F0A07A;
+        --glass: rgba(20, 28, 24, 0.55);
+        --glass-edge: rgba(255, 255, 255, 0.18);
+      }
     }
 
     * {
@@ -27,8 +51,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 1.125rem;
       line-height: 1.5;
-      color: var(--green);
-      background: var(--cream);
+      color: var(--text);
+      background: var(--bg);
     }
 
     /* Четыре языка на одной странице: GitHub показывает одну 404 для всех.
@@ -66,9 +90,9 @@
       width: fit-content;
       margin: 0.75rem 0.75rem 0 auto;
       padding: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid var(--glass-edge);
       border-radius: 999px;
-      background: rgba(246, 241, 231, 0.55);
+      background: var(--glass);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       backdrop-filter: blur(12px) saturate(150%);
       box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
@@ -86,7 +110,7 @@
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      color: var(--green);
+      color: var(--text);
     }
 
     /* Кнопка текущего языка тёмная */
@@ -95,12 +119,12 @@
     #ru:target .lang a[href="#ru"],
     #fr:target .lang a[href="#fr"],
     #es:target .lang a[href="#es"] {
-      color: var(--cream);
-      background: var(--green);
+      color: var(--bg);
+      background: var(--text);
     }
 
     .lang a:active {
-      color: var(--green);
+      color: var(--text);
       background: var(--line);
     }
 
@@ -151,8 +175,8 @@
       text-decoration: none;
       text-transform: uppercase;
       white-space: nowrap;
-      color: var(--cream);
-      background: var(--green);
+      color: var(--bg);
+      background: var(--text);
     }
 
     .button:hover,
@@ -162,13 +186,13 @@
 
     /* Отклик при нажатии: на телефоне наведения мышью нет */
     .button:active {
-      color: var(--green);
+      color: var(--text);
       background: var(--line);
     }
 
     /* Переход клавишей Tab: у ссылки и кнопки видна рамка */
     a:focus-visible {
-      outline: 3px solid #A8442A;
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -178,11 +202,11 @@
     }
 
     .legal a {
-      color: var(--green);
+      color: var(--text);
     }
 
     .legal a:active {
-      color: #A8442A;
+      color: var(--accent);
     }
   </style>
 </head>

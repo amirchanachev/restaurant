@@ -51,9 +51,17 @@ await page.goto(url);
 const beda = await page.evaluate(() => {
   const okno = document.documentElement.clientWidth;
   const vylezli = [];
+  // Единственное исключение (решение архитектора, задание 8): фото внутри
+  // галереи .gallery, которую листают пальцем вбок. Они не считаются вылезшими,
+  // только если сама галерея помещается в экран и обрезает ленту по краю.
+  const vLente = (el) => {
+    const g = el.parentElement && el.parentElement.closest('.gallery');
+    return !!g && g.getBoundingClientRect().right <= okno + 1
+      && ['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(g).overflowX);
+  };
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect();
-    if (r.right > okno + 1) vylezli.push(el.tagName + ': ' + el.textContent.trim().slice(0, 30));
+    if (r.right > okno + 1 && !vLente(el)) vylezli.push(el.tagName + ': ' + el.textContent.trim().slice(0, 30));
   }
   return { okno, stranica: document.documentElement.scrollWidth, vylezli };
 });

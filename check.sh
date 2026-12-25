@@ -122,6 +122,26 @@ if [ -f index.html ]; then
   esac
 fi
 
+# 11. Ни одна ссылка и картинка на 9 страницах не ведёт в никуда (смотрит ssylki.mjs)
+if [ -f index.html ]; then
+  node ssylki.mjs
+  case $? in
+    0) ok "все ссылки и картинки ведут куда надо" ;;
+    1) oshibka "есть битые ссылки или картинки - список выше" ;;
+    *) oshibka "не удалось проверить ссылки - причина выше" ;;
+  esac
+fi
+
+# 12. Задание 8: три предиката из zadanie-8.md (смотрит zadanie-8.mjs)
+if [ -f index.html ]; then
+  node zadanie-8.mjs index.html
+  case $? in
+    0) ok "задание 8: все три предиката ДА" ;;
+    1) oshibka "задание 8: есть предикат НЕТ - список выше" ;;
+    *) oshibka "задание 8: не удалось проверить - причина выше" ;;
+  esac
+fi
+
 echo
 if [ "$oshibki" -eq 0 ]; then
   echo "ЗЕЛЁНОЕ"

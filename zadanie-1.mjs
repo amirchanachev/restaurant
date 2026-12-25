@@ -93,9 +93,16 @@ const r = await page.evaluate(() => {
   let shrift = '';
   const okno = document.documentElement.clientWidth;
   let zaKraem = '';
+  // Единственное исключение (решение архитектора, задание 8): фото внутри
+  // галереи .gallery, которую листают вбок, - если сама галерея в экране и обрезает ленту.
+  const vLente = (el) => {
+    const g = el.parentElement && el.parentElement.closest('.gallery');
+    return !!g && g.getBoundingClientRect().right <= okno + 1
+      && ['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(g).overflowX);
+  };
   for (const el of document.querySelectorAll('body *')) {
     const b = el.getBoundingClientRect();
-    if (b.right > okno + 1 && !zaKraem) zaKraem = el.tagName + ': ' + tekst(el).slice(0, 30);
+    if (b.right > okno + 1 && !zaKraem && !vLente(el)) zaKraem = el.tagName + ': ' + tekst(el).slice(0, 30);
     const svoyTekst = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (!svoyTekst) continue;
     const s = getComputedStyle(el);

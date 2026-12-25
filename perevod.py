@@ -159,6 +159,35 @@ T = {
         "Бариста за стойкой со свежей выпечкой в витрине",
         "Barista derrière un comptoir avec des viennoiseries dans une vitrine",
         "Barista detrás de una barra con bollería recién hecha en una vitrina"),
+
+    # Галерея
+    ">A day at Thursday<": (">Один день в Thursday<", ">Une journée chez Thursday<", ">Un día en Thursday<"),
+    'aria-label="Photos of the cafe"': (
+        'aria-label="Фото кафе"', 'aria-label="Photos du café"', 'aria-label="Fotos del café"'),
+    "Cappuccino with a leaf drawn in the foam on a round wooden table": (
+        "Капучино с листиком на пенке на круглом деревянном столе",
+        "Cappuccino avec une feuille dessinée dans la mousse sur une table ronde en bois",
+        "Capuchino con una hoja dibujada en la espuma sobre una mesa redonda de madera"),
+    "Fresh croissants piled on a tray at the counter": (
+        "Свежие круассаны горкой на подносе у прилавка",
+        "Croissants frais empilés sur un plateau au comptoir",
+        "Cruasanes recién hechos apilados en una bandeja en el mostrador"),
+    "Coffee pouring into a white cup on a tray": (
+        "Кофе льётся в белую чашку на подносе",
+        "Du café coule dans une tasse blanche sur un plateau",
+        "Café cayendo en una taza blanca sobre una bandeja"),
+    "Stack of pancakes with blueberries next to a glass of orange juice": (
+        "Стопка панкейков с черникой рядом со стаканом апельсинового сока",
+        "Pile de pancakes aux myrtilles à côté d’un verre de jus d’orange",
+        "Pila de tortitas con arándanos junto a un vaso de zumo de naranja"),
+    "Cafe counter with hanging light bulbs and wooden tables": (
+        "Стойка кафе с лампочками под потолком и деревянными столами",
+        "Comptoir du café avec des ampoules suspendues et des tables en bois",
+        "Barra del café con bombillas colgantes y mesas de madera"),
+    "Long table set with candles and shared plates for dinner": (
+        "Длинный стол, накрытый к ужину, со свечами и общими блюдами",
+        "Longue table dressée pour le dîner avec des bougies et des plats à partager",
+        "Mesa larga preparada para la cena con velas y platos para compartir"),
 }
 
 # Состав блюд: в меню с маленькой буквы, в карточках фирменных блюд с большой
